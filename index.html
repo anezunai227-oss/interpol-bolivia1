@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OCN Interpol Bolivia — Expediente Institucional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b1526;
+    --panel:#111f36;
+    --panel-2:#0e1a2e;
+    --paper:#ede6d3;
+    --paper-dim:#d9d0b8;
+    --red:#b31e2a;
+    --red-deep:#7f141d;
+    --steel:#4a7ca3;
+    --gold:#c6a15b;
+    --text:#ede8dc;
+    --muted:#93a3ba;
+    --line:rgba(198,161,91,0.25);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--text);
+    font-family:'IBM Plex Sans',sans-serif;
+    line-height:1.6;
+  }
+  ::selection{background:var(--red-deep);color:#fff;}
+  a{color:var(--gold);}
+
+  .mono{font-family:'IBM Plex Mono',monospace;letter-spacing:0.04em;}
+  .serif{font-family:'Playfair Display',serif;}
+
+  /* ---------- TOP CASE BAR ---------- */
+  .case-bar{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:10px 5vw;
+    background:var(--panel-2);
+    border-bottom:1px solid var(--line);
+    font-size:0.72rem;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    flex-wrap:wrap;
+    gap:6px;
+  }
+  .case-bar span b{color:var(--paper-dim);}
+
+  nav.tabs{
+    display:flex;gap:2px;
+    padding:0 4vw;
+    background:var(--panel);
+    border-bottom:1px solid var(--line);
+    overflow-x:auto;
+  }
+  nav.tabs a{
+    text-decoration:none;
+    color:var(--muted);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.75rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:14px 18px;
+    border-right:1px solid var(--line);
+    white-space:nowrap;
+    transition:color .2s, background .2s;
+  }
+  nav.tabs a:hover{color:var(--paper);background:rgba(198,161,91,0.06);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:9vh 6vw 8vh;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse at 15% 0%, rgba(74,124,163,0.18), transparent 55%),
+      radial-gradient(ellipse at 85% 100%, rgba(179,30,42,0.14), transparent 55%),
+      var(--ink);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid-lines{
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(198,161,91,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(198,161,91,0.05) 1px, transparent 1px);
+    background-size:64px 64px;
+    pointer-events:none;
+  }
+  .hero-inner{position:relative;z-index:2;max-width:1100px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    color:var(--gold);
+    font-size:0.8rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    margin:0 0 18px;
+    display:flex;align-items:center;gap:12px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);display:inline-block;}
+  h1.title{
+    font-size:clamp(2.6rem,7vw,5.4rem);
+    line-height:0.98;
+    margin:0 0 24px;
+    font-weight:900;
+    color:var(--paper);
+  }
+  h1.title em{
+    font-style:italic;
+    color:var(--red);
+    font-weight:700;
+  }
+  .hero p.lede{
+    max-width:640px;
+    font-size:1.12rem;
+    color:var(--muted);
+    margin:0 0 34px;
+  }
+  .seal{
+    position:absolute;
+    top:8vh;right:5vw;
+    width:170px;height:170px;
+    transform:rotate(-14deg);
+    opacity:0.9;
+    z-index:1;
+  }
+  .stamp-btns{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.78rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:13px 22px;
+    border:1px solid var(--gold);
+    color:var(--paper);
+    text-decoration:none;
+    transition:all .2s;
+  }
+  .btn:hover{background:var(--gold);color:var(--ink);}
+  .btn.solid{background:var(--red);border-color:var(--red);color:#fff;}
+  .btn.solid:hover{background:var(--red-deep);border-color:var(--red-deep);color:#fff;}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:9vh 6vw;border-bottom:1px solid var(--line);position:relative;}
+  section.alt{background:var(--panel-2);}
+  .tag-num{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.78rem;
+    color:var(--steel);
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    margin-bottom:10px;
+    display:block;
+  }
+  h2.head{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(1.9rem,4vw,3rem);
+    font-weight:700;
+    color:var(--paper);
+    margin:0 0 18px;
+    max-width:800px;
+  }
+  .section-intro{max-width:680px;color:var(--muted);margin-bottom:52px;font-size:1.02rem;}
+
+  /* ---------- TIMELINE (Historia) ---------- */
+  .timeline{max-width:900px;position:relative;padding-left:36px;}
+  .timeline::before{
+    content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1px;
+    background:linear-gradient(var(--gold),transparent 95%);
+  }
+  .tl-item{position:relative;margin-bottom:44px;}
+  .tl-item::before{
+    content:"";position:absolute;left:-36px;top:6px;width:11px;height:11px;
+    border-radius:50%;background:var(--ink);border:2px solid var(--gold);
+  }
+  .tl-year{font-family:'IBM Plex Mono',monospace;color:var(--gold);font-size:0.95rem;margin-bottom:6px;letter-spacing:0.05em;}
+  .tl-item h3{font-family:'Playfair Display',serif;font-size:1.35rem;margin:0 0 8px;color:var(--paper);}
+  .tl-item p{color:var(--muted);margin:0;max-width:620px;}
+
+  /* ---------- NOTICE CARDS ---------- */
+  .notice-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:2px;
+    background:var(--line);
+    border:1px solid var(--line);
+    max-width:1180px;
+  }
+  .notice-card{
+    background:var(--panel);
+    padding:34px 28px 30px;
+    position:relative;
+    min-height:250px;
+    display:flex;flex-direction:column;
+  }
+  .notice-card.featured{background:var(--panel-2);}
+  .notice-swatch{
+    width:44px;height:44px;border-radius:50%;
+    margin-bottom:20px;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,0.15);
+    position:relative;
+  }
+  .notice-swatch::after{
+    content:attr(data-letter);
+    position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Playfair Display',serif;font-weight:900;font-size:1.1rem;color:#0b1526;
+  }
+  .notice-card h3{
+    font-family:'Playfair Display',serif;
+    font-size:1.28rem;margin:0 0 10px;color:var(--paper);
+  }
+  .notice-card p{color:var(--muted);font-size:0.94rem;margin:0;flex-grow:1;}
+  .notice-card .use-tag{
+    margin-top:16px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.68rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--gold);
+  }
+  .minor-notices{
+    max-width:1180px;
+    margin-top:2px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:2px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .minor-notices .m-card{
+    background:var(--panel);
+    padding:22px 24px;
+  }
+  .minor-notices .m-card .dot{
+    width:14px;height:14px;border-radius:50%;display:inline-block;margin-right:10px;vertical-align:middle;
+  }
+  .minor-notices .m-card strong{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--paper);}
+  .minor-notices .m-card p{margin:8px 0 0;color:var(--muted);font-size:0.88rem;}
+
+  /* ---------- CASE FILES ---------- */
+  .case-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:26px;
+    max-width:1180px;
+  }
+  .case-file{
+    background:var(--panel);
+    border:1px solid var(--line);
+    padding:0;
+    position:relative;
+    overflow:hidden;
+  }
+  .case-file-top{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    padding:22px 24px 0;
+  }
+  .case-id{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--steel);letter-spacing:0.06em;}
+  .case-stamp{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.66rem;letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--red);
+    border:1px solid var(--red);
+    padding:3px 9px;
+    transform:rotate(-4deg);
+  }
+  .case-file h3{
+    font-family:'Playfair Display',serif;
+    font-size:1.4rem;
+    color:var(--paper);
+    margin:14px 24px 6px;
+  }
+  .case-meta{
+    margin:0 24px 16px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+  }
+  .case-file p.body-text{
+    margin:0;
+    padding:0 24px 26px;
+    color:var(--muted);
+    font-size:0.95rem;
+  }
+  .case-file .bar{height:3px;width:100%;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:6vh 6vw 5vh;
+    background:var(--panel-2);
+    color:var(--muted);
+    font-size:0.85rem;
+  }
+  footer .foot-grid{
+    display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;
+    max-width:1180px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:32px;margin-bottom:24px;
+  }
+  footer h4{color:var(--paper);font-family:'Playfair Display',serif;font-size:1.1rem;margin:0 0 12px;}
+  footer ul{list-style:none;padding:0;margin:0;}
+  footer li{margin-bottom:8px;}
+  footer a{color:var(--muted);text-decoration:none;}
+  footer a:hover{color:var(--gold);}
+  .fine{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--muted);opacity:0.7;max-width:1180px;}
+
+  @media (max-width:640px){
+    .seal{display:none;}
+    section{padding:7vh 6vw;}
+  }
+</style>
+</head>
+<body>
+
+<div class="case-bar">
+  <span>OCN INTERPOL · ESTADO PLURINACIONAL DE BOLIVIA</span>
+  <span>EXPEDIENTE N.° <b>06427-1963</b> · CONSULTA PÚBLICA</span>
+</div>
+
+<nav class="tabs">
+  <a href="#historia">01 · Historia</a>
+  <a href="#notificaciones">02 · Notificaciones</a>
+  <a href="#casos">03 · Casos</a>
+  <a href="#fuentes">04 · Fuentes</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-grid-lines"></div>
+  <svg class="seal" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="92" fill="none" stroke="#b31e2a" stroke-width="3"/>
+    <circle cx="100" cy="100" r="78" fill="none" stroke="#c6a15b" stroke-width="1.5"/>
+    <path id="circlePath" d="M 100,100 m -84,0 a 84,84 0 1,1 168,0 a 84,84 0 1,1 -168,0" fill="none"/>
+    <text font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="3" fill="#ede8dc">
+      <textPath href="#circlePath" startOffset="2%">POLICÍA BOLIVIANA · OFICINA CENTRAL NACIONAL ·</textPath>
+    </text>
+    <text x="100" y="94" text-anchor="middle" font-family="Playfair Display, serif" font-weight="900" font-size="30" fill="#ede8dc">OCN</text>
+    <text x="100" y="118" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="2" fill="#b31e2a">1963</text>
+  </svg>
+  <div class="hero-inner">
+    <p class="eyebrow">Expediente institucional · La Paz, Bolivia</p>
+    <h1 class="title">Interpol<br><em>Bolivia.</em></h1>
+    <p class="lede">La Oficina Central Nacional que conecta a la Policía Boliviana con 196 países miembros. Un repaso a su historia, su sistema de notificaciones por colores y los operativos que la hicieron noticia.</p>
+    <div class="stamp-btns">
+      <a href="#historia" class="btn solid">Ver historia</a>
+      <a href="#notificaciones" class="btn">Sistema de notificaciones</a>
+    </div>
+  </div>
+</header>
+
+<section id="historia">
+  <span class="tag-num">Sección 01</span>
+  <h2 class="head">De un decreto supremo a una red de 196 países</h2>
+  <p class="section-intro">La presencia de Interpol en Bolivia no nació como una oficina cualquiera: fue una decisión de Estado, firmada en un momento en que la cooperación policial internacional recién tomaba forma en Sudamérica.</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">19 de abril de 1963</div>
+      <h3>El decreto fundacional</h3>
+      <p>Bajo la presidencia de Víctor Paz Estenssoro, el Decreto Supremo N.° 06427 crea en La Paz la Oficina de la Policía Internacional y dispone la afiliación de la Policía Boliviana a la Organización Internacional de Policía Criminal.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">Décadas siguientes</div>
+      <h3>Consolidación como Oficina Central Nacional</h3>
+      <p>La oficina se transforma en la Dirección Nacional de la OCN Interpol, dependiente de la Policía Boliviana, con enlace directo a la Secretaría General con sede en Lyon, Francia.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">Hoy</div>
+      <h3>Una frontera de 6.800 km bajo vigilancia compartida</h3>
+      <p>Bolivia comparte límites con Argentina, Brasil, Chile, Paraguay y Perú. Interpol mantiene oficinas en los principales pasos fronterizos terrestres y aéreos, además de divisiones departamentales en las principales ciudades del país.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">Su misión actual</div>
+      <h3>Tráfico de drogas, personas y armas</h3>
+      <p>El terreno montañoso y remoto de las fronteras bolivianas es usado por redes de crimen organizado para el contrabando de personas y drogas, además de extorsión, secuestro, homicidio y tráfico de armas: delitos que exigen cooperación policial internacional.</p>
+    </div>
+  </div>
+</section>
+
+<section id="notificaciones" class="alt">
+  <span class="tag-num">Sección 02</span>
+  <h2 class="head">El código de colores que mueve a la policía mundial</h2>
+  <p class="section-intro">Interpol no emite órdenes de arresto: emite notificaciones. Cada color activa un protocolo distinto entre los 196 países miembros. Estas son las tres que más aparecen en los operativos bolivianos, seguidas del resto del sistema.</p>
+
+  <div class="notice-grid">
+    <div class="notice-card featured">
+      <div class="notice-swatch" data-letter="R" style="background:#c0212f;"></div>
+      <h3>Notificación Roja</h3>
+      <p>Solicita a las policías del mundo localizar y detener provisionalmente a una persona buscada por la justicia de un país miembro, en espera de su extradición. No es una orden de arresto internacional: cada país decide, según su propia legislación, si procede la detención.</p>
+      <span class="use-tag">La más usada en operativos bolivianos</span>
+    </div>
+    <div class="notice-card featured">
+      <div class="notice-swatch" data-letter="A" style="background:#e0b93c;"></div>
+      <h3>Notificación Amarilla</h3>
+      <p>Se activa para localizar personas desaparecidas, con frecuencia menores de edad, o para ayudar a identificar a alguien que no puede identificarse a sí mismo. Incluye rasgos físicos, cicatrices o marcas distintivas.</p>
+      <span class="use-tag">Personas desaparecidas</span>
+    </div>
+    <div class="notice-card featured">
+      <div class="notice-swatch" data-letter="Az" style="background:#3d6e93;"></div>
+      <h3>Notificación Azul</h3>
+      <p>Reúne información adicional sobre la identidad, el paradero o las actividades de una persona vinculada a una investigación penal, sin que esto implique todavía una solicitud de detención.</p>
+      <span class="use-tag">Investigación en curso</span>
+    </div>
+  </div>
+
+  <div class="minor-notices">
+    <div class="m-card"><span class="dot" style="background:#2f7d4f;"></span><strong>Verde</strong><p>Alerta sobre personas con antecedentes que podrían reincidir en otro país.</p></div>
+    <div class="m-card"><span class="dot" style="background:#1a1a1a;border:1px solid #555;"></span><strong>Negra</strong><p>Solicita información para identificar cadáveres sin identidad conocida.</p></div>
+    <div class="m-card"><span class="dot" style="background:#d9822b;"></span><strong>Naranja</strong><p>Advierte sobre un hecho, objeto o persona que representa un peligro inminente para la seguridad pública.</p></div>
+    <div class="m-card"><span class="dot" style="background:#6d4b91;"></span><strong>Morada</strong><p>Difunde información sobre nuevos modus operandi, objetos o métodos de ocultamiento delictivo.</p></div>
+  </div>
+</section>
+
+<section id="casos">
+  <span class="tag-num">Sección 03</span>
+  <h2 class="head">Casos que pusieron a Interpol Bolivia en los titulares</h2>
+  <p class="section-intro">Una selección de operativos documentados por prensa boliviana e internacional, ordenados del más reciente al más antiguo.</p>
+
+  <div class="case-grid">
+
+    <div class="case-file">
+      <div class="bar" style="background:#c0212f;"></div>
+      <div class="case-file-top">
+        <span class="case-id">EXP · SUCRE</span>
+        <span class="case-stamp">Roja</span>
+      </div>
+      <h3>Captura en Sucre por caso argentino</h3>
+      <div class="case-meta">Junio 2026 · Chuquisaca</div>
+      <p class="body-text">Un ciudadano boliviano prófugo durante meses fue detenido en Sucre, requerido por la justicia argentina por un caso de violación agravada. Interpol Santa Cruz y Sucre cruzaron información de inteligencia para dar con su paradero; un juez ordenó su traslado al penal de San Roque mientras avanza el trámite de extradición.</p>
+    </div>
+
+    <div class="case-file">
+      <div class="bar" style="background:#c0212f;"></div>
+      <div class="case-file-top">
+        <span class="case-id">EXP · 9 DEPARTAMENTOS</span>
+        <span class="case-stamp">Roja</span>
+      </div>
+      <h3>Capturas el día de las elecciones</h3>
+      <div class="case-meta">Octubre 2025 · Todo el país</div>
+      <p class="body-text">Aprovechando que el voto es obligatorio, Interpol desplegó el operativo "Capturados" durante la jornada electoral: nueve prófugos con notificación roja —requeridos por Argentina, Chile y España— fueron detenidos justo después de sufragar, en un plan repetido semanas antes con catorce personas más, entre ellas un caso de infanticidio.</p>
+    </div>
+
+    <div class="case-file">
+      <div class="bar" style="background:#c0212f;"></div>
+      <div class="case-file-top">
+        <span class="case-id">EXP · SANTA CRUZ</span>
+        <span class="case-stamp">Roja</span>
+      </div>
+      <h3>La caída del "barón de la familia Lima Lobo"</h3>
+      <div class="case-meta">Septiembre 2019 · Santa Cruz de la Sierra</div>
+      <p class="body-text">Jesús Einar Lima Lobo Dorado, señalado cabecilla de una red de narcotráfico con presuntos vínculos a carteles colombianos y al PCC brasileño, fue detenido en Santa Cruz gracias a una notificación roja emitida a pedido de Brasil, en el marco de la cooperación regional EL PAcCTO impulsada por Interpol.</p>
+    </div>
+
+    <div class="case-file">
+      <div class="bar" style="background:#3d6e93;"></div>
+      <div class="case-file-top">
+        <span class="case-id">EXP · IDENTIDAD</span>
+        <span class="case-stamp">Azul</span>
+      </div>
+      <h3>Una identidad falsa construida en Bolivia</h3>
+      <div class="case-meta">2018 · Bolivia → Argentina</div>
+      <p class="body-text">La ciudadana polaca Sylwia Sulecka, buscada desde 2011 por narcotráfico, fue ubicada gracias al sistema de reconocimiento facial de Interpol tras haber adoptado una nueva identidad en Bolivia antes de establecerse en Argentina, donde finalmente fue detenida por la Policía Federal.</p>
+    </div>
+
+    <div class="case-file">
+      <div class="bar" style="background:#c0212f;"></div>
+      <div class="case-file-top">
+        <span class="case-id">EXP · LISTADO 129</span>
+        <span class="case-stamp">Roja</span>
+      </div>
+      <h3>Los 129 bolivianos con sello rojo</h3>
+      <div class="case-meta">2023 · Registro nacional</div>
+      <p class="body-text">Un relevamiento de prensa sobre la base pública de Interpol identificó a 129 ciudadanos bolivianos con notificación roja vigente —113 hombres y 16 mujeres—, la mayoría señalados por delitos sexuales, homicidio y tráfico de sustancias controladas, distribuidos entre La Paz, Santa Cruz, Cochabamba, Potosí y Chuquisaca.</p>
+    </div>
+
+  </div>
+</section>
+
+<footer id="fuentes">
+  <div class="foot-grid">
+    <div>
+      <h4>Interpol Bolivia</h4>
+      <ul>
+        <li><a href="https://interpol.policia.bo/nosotros.html" target="_blank" rel="noopener">Reseña histórica oficial</a></li>
+        <li><a href="https://www.interpol.int/es/Quienes-somos/Paises-miembros/Las-Americas/BOLIVIA" target="_blank" rel="noopener">Interpol.int — Bolivia</a></li>
+        <li><a href="https://www.policia.bo/interpol/" target="_blank" rel="noopener">Policía Boliviana</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sistema de notificaciones</h4>
+      <ul>
+        <li><a href="https://www.interpol.int/es/Como-trabajamos/Notificaciones/Acerca-de-las-notificaciones" target="_blank" rel="noopener">Acerca de las notificaciones</a></li>
+        <li><a href="https://www.interpol.int/es/Como-trabajamos/Notificaciones/Notificaciones-rojas/Ver-las-notificaciones-rojas" target="_blank" rel="noopener">Consultar notificaciones rojas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Prensa citada</h4>
+      <ul>
+        <li><a href="https://eldeber.com.bo/pais/interpol-captura-14-profugos-en-bolivia-cuando-acudian-votar_526932/" target="_blank" rel="noopener">El Deber</a></li>
+        <li><a href="https://www.opinion.com.bo/articulo/escena-del-crimen/129-criminales-bolivianos-sello-rojo-interpol/20230804234658916318.html" target="_blank" rel="noopener">Opinión Bolivia</a></li>
+        <li><a href="https://www.interpol.int/es/Noticias-y-acontecimientos/Noticias/2019/Detenido-en-Bolivia-con-la-ayuda-de-INTERPOL-un-baron-de-la-droga-huido" target="_blank" rel="noopener">Nota oficial Interpol 2019</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="fine">Página informativa de carácter educativo, elaborada a partir de fuentes públicas y prensa boliviana. No representa un canal oficial de la Policía Boliviana ni de Interpol. El emblema mostrado es una interpretación gráfica original y no reproduce la marca protegida de INTERPOL.</p>
+</footer>
+
+</body>
+</html>
